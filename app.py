@@ -18,7 +18,7 @@ def load_model():
     try:
         import birdnet
         # Load the BirdNET 2.4 acoustic model through the official Python package.
-        _model = birdnet.load("acoustic", "2.4", "tf")
+         _model = birdnet.load("acoustic", "3.0", "onnx")
         return _model
     except Exception as exc:
         _model_error = f"AI model could not initialize: {exc}"
