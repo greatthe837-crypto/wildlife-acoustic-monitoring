@@ -17,12 +17,12 @@ def load_model():
         raise RuntimeError(_model_error)
     try:
         import birdnet
-        # Load the BirdNET 2.4 acoustic model through the official Python package.
-         _model = birdnet.load("acoustic", "3.0", "onnx")
+        _model = birdnet.load("acoustic", "3.0", "onnx")
         return _model
     except Exception as exc:
         _model_error = f"AI model could not initialize: {exc}"
         raise RuntimeError(_model_error)
+
 
 @app.get("/")
 def home():
